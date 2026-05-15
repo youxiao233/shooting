@@ -13,7 +13,7 @@ public class PlayerController2D : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
 
     private Rigidbody2D rb;
-    private Vector3 initialScale;
+    private Vector3 initialScale; //初始化
     private float horizontalInput;
     private bool jumpRequested;
     private bool isGrounded;
@@ -22,12 +22,12 @@ public class PlayerController2D : MonoBehaviour
     public bool IsGrounded => isGrounded;
     public bool FacingRight => facingRight;
 
-    private void Awake()
+    private void Awake()//实例化时自动调用
     {
-        rb = GetComponent<Rigidbody2D>();
-        rb.freezeRotation = true;
-        initialScale = transform.localScale;
-        facingRight = initialScale.x >= 0f;
+        rb = GetComponent<Rigidbody2D>();//取RB组件的信息
+        rb.freezeRotation = true;//锁定旋转
+        initialScale = transform.localScale;//初始化缩放
+        facingRight = initialScale.x >= 0f;//朝向
     }
 
     private void Update()
