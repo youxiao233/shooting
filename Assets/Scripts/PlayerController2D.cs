@@ -1,5 +1,4 @@
 using UnityEngine;
-using static InputManager;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController2D : CharacterBase
@@ -7,15 +6,15 @@ public class PlayerController2D : CharacterBase
     private InputManager input;
     private WeaponManager weaponManager;
 
-    private new void Awake()//ÊµÀý»¯Ê±×Ô¶¯µ÷ÓÃ
+    private new void Awake()//Êµï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½
     {
-        rb = GetComponent<Rigidbody2D>();//È¡RB×é¼þµÄÐÅÏ¢
+        rb = GetComponent<Rigidbody2D>();//È¡RBï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
         input = GetComponent<InputManager>();
         weaponManager = GetComponent<WeaponManager>();
 
-        rb.freezeRotation = true;//Ëø¶¨Ðý×ª
-        initialScale = transform.localScale;//³õÊ¼»¯Ëõ·Å
-        facingRight = initialScale.x >= 0f;//³¯Ïò 
+        rb.freezeRotation = true;//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ª
+        initialScale = transform.localScale;//ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        facingRight = initialScale.x >= 0f;//ï¿½ï¿½ï¿½ï¿½ 
     }
 
     private void Update()
@@ -25,13 +24,20 @@ public class PlayerController2D : CharacterBase
         if (input.JumpPressed)
         {
             jumpRequested = true;
+            Debug.Log("jump");
         }
         if (input.FireHeld)
         {
-            Vector2 direction = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position;
+            Debug.Log("fire");
+            Vector2 direction = input.AimDirection;
+
+            if (direction == Vector2.zero)
+            {
+                direction = facingRight ? Vector2.right : Vector2.left;
+            }
+
             weaponManager.Fire(direction);
         }
+
     }
-
-
 }

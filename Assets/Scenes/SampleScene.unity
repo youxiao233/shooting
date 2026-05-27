@@ -599,14 +599,18 @@ MonoBehaviour:
   - action: 1
     key: 100
   - action: 2
-    key: 32
+    key: 119
   - action: 3
-    key: 323
+    key: 115
   - action: 4
-    key: 114
+    key: 107
   - action: 5
-    key: 304
+    key: 106
   - action: 6
+    key: 114
+  - action: 7
+    key: 304
+  - action: 8
     key: 101
 --- !u!114 &316099363
 MonoBehaviour:
